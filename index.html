@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>241 COLLECTION</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <h1>241 COLLECTION</h1>
+
+            <p>PREMIUM DENIM STORE</p>
+
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#home">HOME</a></li>
+
+            <li><a href="#about">ABOUT</a></li>
+
+            <li><a href="#collection">COLLECTION</a></li>
+
+            <li><a href="#shop">SHOP</a></li>
+
+            <li><a href="#contact">CONTACT</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span>STYLISH • COMFORTABLE • PREMIUM</span>
+
+            <h1>DENIM <br> COLLECTION</h1>
+
+            <p>
+                High quality denim crafted for comfort,
+                designed for style and made for modern fashion.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#shop">
+                    <button class="btn1">SHOP NOW</button>
+                </a>
+
+                <a href="#collection">
+                    <button class="btn2">VIEW COLLECTION</button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <div class="feature-box">
+
+            <h3>PREMIUM QUALITY</h3>
+
+            <p>Finest denim materials crafted carefully.</p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>FREE DELIVERY</h3>
+
+            <p>Fast delivery everywhere.</p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>EASY RETURNS</h3>
+
+            <p>30 days easy return policy.</p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>SECURE PAYMENT</h3>
+
+            <p>100% secure checkout system.</p>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="section-title">
+
+            <h2>ABOUT US</h2>
+
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                241 COLLECTION brings premium denim fashion
+                with stylish modern looks designed for comfort,
+                confidence and everyday lifestyle.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- UPLOAD -->
+
+    <section class="upload-section">
+
+        <h2>UPLOAD JEANS IMAGES</h2>
+
+        <input type="file" id="imageInput" accept="image/*" multiple>
+
+    </section>
+
+    <!-- COLLECTION -->
+
+    <section class="collection" id="collection">
+
+        <div class="section-title">
+
+            <h2>OUR COLLECTION</h2>
+
+        </div>
+
+        <div class="collection-container" id="gallery">
+
+           
+</section>
+
+    <!-- SHOP -->
+
+    <section class="shop" id="shop">
+
+        <div class="section-title">
+
+            <h2>SHOP NOW</h2>
+
+        </div>
+
+        <p>
+            Discover premium quality denim collections
+            designed for modern lifestyle.
+        </p>
+
+        <button class="shop-btn">START SHOPPING</button>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+
+            <h2>CONTACT US</h2>
+
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-box">
+
+                <h3>EMAIL</h3>
+
+                <p>mvungiahmed1212@gmail.com</p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <h3>PHONE</h3>
+
+                <p>+255 794 659 393</p>
+
+            </div>
+
+            <div class="contact-box">
+
+                <h3>LOCATION</h3>
+
+                <p>Dar es Salaam, Tanzania</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 241 COLLECTION. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const imageInput = document.getElementById("imageInput");
+
+        const gallery = document.getElementById("gallery");
+
+        imageInput.addEventListener("change", function () {
+
+            const files = imageInput.files;
+
+            for (let i = 0; i < files.length; i++) {
+
+                const file = files[i];
+
+                const imageURL = URL.createObjectURL(file);
+
+                // CARD
+
+                const card = document.createElement("div");
+
+                card.classList.add("card");
+
+                // IMAGE
+
+                const img = document.createElement("img");
+
+                img.src = imageURL;
+
+                // CONTENT
+
+                const content = document.createElement("div");
+
+                content.classList.add("card-content");
+
+                const title = document.createElement("h3");
+
+                title.innerText = "NEW DENIM";
+
+                const text = document.createElement("p");
+
+                text.innerText = "Premium uploaded jeans collection.";
+
+                // DELETE BUTTON
+
+                const deleteBtn = document.createElement("button");
+
+                deleteBtn.innerText = "DELETE";
+
+                deleteBtn.classList.add("delete-btn");
+
+                deleteBtn.onclick = function () {
+
+                    card.remove();
+
+                }
+
+                // APPEND
+
+                content.appendChild(title);
+
+                content.appendChild(text);
+
+                content.appendChild(deleteBtn);
+
+                card.appendChild(img);
+
+                card.appendChild(content);
+
+                gallery.appendChild(card);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
